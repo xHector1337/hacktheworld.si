@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-7gPJQavnAKrge7txcUCmhT24QbqfmRBRI/KkaCI7QUw='; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-1lwX0gsOidtoNTYGB2VndfOsCnEDKasDc9t8Q7LiCFI='; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>ExploitsFromHeaven</title>
 <style>
@@ -28,6 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .hub p{margin:0;font-size:15px;line-height:1.55;color:#3a3536}
 .hub .st{display:inline-block;margin-top:16px;border:2px solid var(--deep);color:var(--deep);font:700 11px/1 var(--type);padding:6px 8px;letter-spacing:.12em;transform:rotate(-3deg)}
 .note{position:absolute;left:0;top:0;z-index:3;padding:15px 24px 12px;background:linear-gradient(180deg,rgba(255,255,255,.4),transparent 40%),var(--paper);color:var(--ink);font:700 16px/1.1 var(--type);text-transform:uppercase;letter-spacing:.08em;text-align:left;box-shadow:0 14px 22px -8px #000;transform:translate(calc(var(--x,0px) - 50%),calc(var(--y,0px) - 50%)) rotate(var(--r,0deg)) scale(var(--s,1));transition:transform .25s,box-shadow .25s;animation:pop .6s 1.5s both}
+a.note{text-decoration:none}
 .note small{display:block;margin-top:5px;font:11px var(--type);color:#6b5757;text-transform:none;letter-spacing:0}
 .note:before{content:"";position:absolute;left:50%;top:-11px;width:58px;height:20px;margin-left:-29px;background:rgba(217,102,102,.7);transform:rotate(-3deg)}
 .note:hover,.note:focus-visible{--s:1.1;outline:none;box-shadow:0 24px 30px -10px #000,0 0 0 3px var(--red)}
@@ -40,10 +41,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .slide[data-th=asm]{--tint:#e07272;--g:linear-gradient(160deg,#1c0f10,#2c1316 60%,#150b0c);--p:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px)}
 .slide[data-th=web]{--tint:#c99a9a;--g:linear-gradient(200deg,#1c1d22,#2a2830 55%,#17181b);--p:linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/52px 100%}
 .slide[data-th=osint]{--tint:#9aa3a8;--g:radial-gradient(circle at 70% 30%,#2e3034,#151618);--p:radial-gradient(rgba(255,255,255,.1) 1.5px,transparent 2px) 0 0/22px 22px}
-.slide[data-th=crypto]{--tint:#c24b4b;--g:linear-gradient(20deg,#26101a,#1b1c1f 70%);--p:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px)}
 .slide[data-th=ctf]{--tint:#d96666;--g:linear-gradient(170deg,#1f1112,#1a1b1e 70%);--p:linear-gradient(0deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/100% 40px}
 .slide[data-th=proj]{--tint:#a9a3a1;--g:linear-gradient(190deg,#202125,#17181b);--p:linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/32px 100%}
-.slide[data-th=res]{--tint:#d98080;--g:radial-gradient(circle at 25% 70%,#2f1517,#161719 70%);--p:repeating-linear-gradient(-45deg,rgba(255,255,255,.03) 0 1px,transparent 1px 10px)}
 .bg{position:absolute;inset:-6% 0;margin:0;white-space:pre;overflow:hidden;font:12px/1.8 ui-monospace,Menlo,Consolas,monospace;color:var(--tint);opacity:.22;-webkit-mask-image:radial-gradient(ellipse at center,transparent 22%,#000 80%);mask-image:radial-gradient(ellipse at center,transparent 22%,#000 80%);animation:scroll 50s linear infinite alternate}
 @keyframes scroll{to{transform:translateY(-5%)}}
 .slide:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:linear-gradient(90deg,#8b2e2e,#e47e7e,#8b2e2e);box-shadow:3px 0 8px rgba(0,0,0,.5);z-index:1}
@@ -115,6 +114,24 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-height:560px) and (max-width:640px){.slide{padding:54px 14px 40px}}
 @media(pointer:coarse){.lk,.back{min-height:44px}.lk{padding:13px 18px}.back{display:inline-flex;align-items:center}}
 @media(min-width:1500px) and (min-height:850px){.hub{width:520px}.hub p{font-size:17px}.note{font-size:19px;padding:18px 28px 15px}.card{width:min(760px,100%)}.card p{font-size:18px}.lk{font-size:15px}}
+.view.term{overflow:hidden}
+.term main{display:block}
+.term{margin:0;background:#000;color:#c8c8c8;color-scheme:dark;font:15px/1.6 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace}
+.term main{max-width:80ch;margin:0 auto;padding:28px 16px 48px}
+.term a{color:#e07272;text-decoration:none}
+.term a:hover,.term a:focus-visible{background:#e07272;color:#000;outline:none}
+.term nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.term hr{border:0;border-top:1px dashed #555;margin:22px 0}
+.term footer{color:#6d6d6d;text-align:center;font-size:13px}
+.term h1{text-align:center;font-size:18px;line-height:1.6;margin:0;color:#fff}
+.term .date{text-align:center;color:#6d6d6d;margin:0}
+.term ol{list-style:none;margin:0;padding:0}
+.term li a{display:flex;gap:1ch;align-items:baseline;color:#c8c8c8;padding:3px 0}
+.term li a>span:first-child{color:#e07272}
+.term li a:hover>span:first-child,.term li a:focus-visible>span:first-child{color:#000}
+.term .lead{flex:1;min-width:2ch;border-bottom:2px dotted #444}
+.term .logo{display:block;position:relative;left:50%;transform:translateX(-50%);width:calc(100vw - 32px);max-width:1100px;height:auto;margin:28px 0 18px}
+.term .foot{justify-content:center}
 </style>
 </head>
 <body>
@@ -124,37 +141,33 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="hub">
 <h1>ExploitsFromHeaven</h1>
 <p>Created by a group of skilled high school students. We love hacking, researching and competiting</p>
-<span class="st">4 MEMBERS</span>
+<span class="st">3 MEMBERS</span>
 </div>
 <div class="hint">Select a note on the board</div>
 </div>
 <div id="app"></div>
+<template id="zine-snap"><main><svg class="logo" viewBox="0 0 1104 132" role="img" aria-label="ExploitsFromHeaven" fill="#e07272"><path d="M6 0h60v12h-60zM204 0h24v12h-24zM300 0h18v12h-18zM336 0h30v12h-30zM438 0h66v12h-66zM720 0h30v12h-30zM768 0h30v12h-30zM12 12h18v12h-18zM60 12h6v12h-6zM210 12h18v12h-18zM342 12h18v12h-18zM444 12h18v12h-18zM498 12h6v12h-6zM726 12h18v12h-18zM774 12h18v12h-18zM12 24h18v12h-18zM42 24h6v12h-6zM72 24h30v12h-30zM108 24h30v12h-30zM144 24h48v12h-48zM210 24h18v12h-18zM246 24h36v12h-36zM294 24h24v12h-24zM330 24h42v12h-42zM396 24h30v12h-30zM444 24h18v12h-18zM480 24h6v12h-6zM510 24h48v12h-48zM576 24h36v12h-36zM624 24h78v12h-78zM726 24h18v12h-18zM774 24h18v12h-18zM810 24h36v12h-36zM864 24h36v12h-36zM918 24h30v12h-30zM954 24h30v12h-30zM996 24h36v12h-36zM1044 24h48v12h-48zM12 36h36v12h-36zM78 36h18v12h-18zM114 36h18v12h-18zM150 36h18v12h-18zM180 36h18v12h-18zM210 36h18v12h-18zM240 36h18v12h-18zM270 36h18v12h-18zM300 36h18v12h-18zM342 36h18v12h-18zM390 36h18v12h-18zM444 36h42v12h-42zM516 36h18v12h-18zM546 36h18v12h-18zM570 36h18v12h-18zM600 36h18v12h-18zM630 36h18v12h-18zM660 36h18v12h-18zM690 36h18v12h-18zM726 36h66v12h-66zM804 36h18v12h-18zM834 36h18v12h-18zM888 36h18v12h-18zM924 36h18v12h-18zM960 36h18v12h-18zM990 36h18v12h-18zM1020 36h18v12h-18zM1050 36h18v12h-18zM1080 36h18v12h-18zM12 48h18v12h-18zM42 48h6v12h-6zM90 48h30v12h-30zM150 48h18v12h-18zM180 48h18v12h-18zM210 48h18v12h-18zM240 48h18v12h-18zM270 48h18v12h-18zM300 48h18v12h-18zM342 48h18v12h-18zM396 48h30v12h-30zM444 48h18v12h-18zM480 48h6v12h-6zM516 48h18v12h-18zM570 48h18v12h-18zM600 48h18v12h-18zM630 48h18v12h-18zM660 48h18v12h-18zM690 48h18v12h-18zM726 48h18v12h-18zM774 48h18v12h-18zM804 48h42v12h-42zM864 48h42v12h-42zM924 48h18v12h-18zM960 48h18v12h-18zM990 48h42v12h-42zM1050 48h18v12h-18zM1080 48h18v12h-18zM12 60h18v12h-18zM60 60h6v12h-6zM78 60h18v12h-18zM114 60h18v12h-18zM150 60h18v12h-18zM180 60h18v12h-18zM210 60h18v12h-18zM240 60h18v12h-18zM270 60h18v12h-18zM300 60h18v12h-18zM342 60h18v12h-18zM366 60h18v12h-18zM414 60h18v12h-18zM444 60h18v12h-18zM516 60h18v12h-18zM570 60h18v12h-18zM600 60h18v12h-18zM630 60h18v12h-18zM660 60h18v12h-18zM690 60h18v12h-18zM726 60h18v12h-18zM774 60h18v12h-18zM804 60h18v12h-18zM858 60h18v12h-18zM888 60h18v12h-18zM930 60h18v12h-18zM954 60h18v12h-18zM990 60h18v12h-18zM1050 60h18v12h-18zM1080 60h18v12h-18zM6 72h60v12h-60zM72 72h30v12h-30zM108 72h30v12h-30zM150 72h42v12h-42zM204 72h30v12h-30zM246 72h36v12h-36zM294 72h30v12h-30zM348 72h30v12h-30zM390 72h36v12h-36zM438 72h30v12h-30zM510 72h30v12h-30zM576 72h36v12h-36zM624 72h30v12h-30zM660 72h18v12h-18zM684 72h30v12h-30zM720 72h30v12h-30zM768 72h30v12h-30zM810 72h36v12h-36zM864 72h48v12h-48zM936 72h30v12h-30zM996 72h36v12h-36zM1044 72h24v12h-24zM1074 72h30v12h-30zM150 84h18v12h-18zM150 96h18v12h-18zM144 108h30v12h-30z"/><path fill-opacity=".35" d="M0 12h12v12h-12zM30 12h30v12h-30zM198 12h12v12h-12zM294 12h18v12h-18zM330 12h12v12h-12zM432 12h12v12h-12zM462 12h36v12h-36zM714 12h12v12h-12zM762 12h12v12h-12zM6 24h6v12h-6zM54 24h6v12h-6zM204 24h6v12h-6zM438 24h6v12h-6zM492 24h6v12h-6zM720 24h6v12h-6zM768 24h6v12h-6zM6 36h6v12h-6zM66 36h12v12h-12zM102 36h12v12h-12zM138 36h12v12h-12zM168 36h12v12h-12zM204 36h6v12h-6zM258 36h12v12h-12zM288 36h12v12h-12zM324 36h18v12h-18zM360 36h6v12h-6zM408 36h12v12h-12zM438 36h6v12h-6zM504 36h12v12h-12zM534 36h12v12h-12zM588 36h12v12h-12zM618 36h12v12h-12zM648 36h12v12h-12zM678 36h12v12h-12zM720 36h6v12h-6zM822 36h12v12h-12zM858 36h30v12h-30zM912 36h12v12h-12zM948 36h12v12h-12zM1008 36h12v12h-12zM1038 36h12v12h-12zM1068 36h12v12h-12zM6 48h6v12h-6zM30 48h12v12h-12zM72 48h18v12h-18zM120 48h6v12h-6zM144 48h6v12h-6zM174 48h6v12h-6zM204 48h6v12h-6zM234 48h6v12h-6zM264 48h6v12h-6zM294 48h6v12h-6zM336 48h6v12h-6zM384 48h12v12h-12zM438 48h6v12h-6zM462 48h18v12h-18zM510 48h6v12h-6zM540 48h18v12h-18zM564 48h6v12h-6zM594 48h6v12h-6zM624 48h6v12h-6zM654 48h6v12h-6zM684 48h6v12h-6zM720 48h6v12h-6zM744 48h30v12h-30zM798 48h6v12h-6zM918 48h6v12h-6zM954 48h6v12h-6zM984 48h6v12h-6zM1044 48h6v12h-6zM1074 48h6v12h-6zM6 60h6v12h-6zM36 60h6v12h-6zM96 60h18v12h-18zM144 60h6v12h-6zM174 60h6v12h-6zM204 60h6v12h-6zM234 60h6v12h-6zM264 60h6v12h-6zM294 60h6v12h-6zM336 60h6v12h-6zM390 60h24v12h-24zM438 60h6v12h-6zM474 60h6v12h-6zM510 60h6v12h-6zM564 60h6v12h-6zM594 60h6v12h-6zM624 60h6v12h-6zM654 60h6v12h-6zM684 60h6v12h-6zM720 60h6v12h-6zM768 60h6v12h-6zM798 60h6v12h-6zM822 60h18v12h-18zM876 60h12v12h-12zM918 60h12v12h-12zM984 60h6v12h-6zM1008 60h18v12h-18zM1044 60h6v12h-6zM1074 60h6v12h-6zM144 72h6v12h-6zM234 72h12v12h-12zM336 72h12v12h-12zM564 72h12v12h-12zM654 72h6v12h-6zM798 72h12v12h-12zM852 72h12v12h-12zM924 72h12v12h-12zM984 72h12v12h-12zM0 84h60v12h-60zM66 84h30v12h-30zM102 84h30v12h-30zM144 84h6v12h-6zM168 84h18v12h-18zM198 84h30v12h-30zM240 84h36v12h-36zM288 84h30v12h-30zM342 84h30v12h-30zM384 84h36v12h-36zM432 84h30v12h-30zM504 84h30v12h-30zM570 84h36v12h-36zM618 84h30v12h-30zM654 84h18v12h-18zM678 84h30v12h-30zM714 84h30v12h-30zM762 84h30v12h-30zM804 84h36v12h-36zM858 84h48v12h-48zM930 84h30v12h-30zM990 84h36v12h-36zM1038 84h24v12h-24zM1068 84h30v12h-30zM144 96h6v12h-6zM138 120h30v12h-30z"/></svg><p class="date">Select an issue</p><hr><ol><li><a><span>#1</span><span class="tt">ExploitsFromHeaven Zine 1</span><span class="lead"></span><span>2026</span></a></li></ol><hr><nav class="foot"><a>[ back to board ]</a></nav></main></template>
 <script>
 (function(){
 var S={
-tl:{t:'Team',h:'4 members',o:'0% 0%',i:[
-['asm','Member 1 / 4','xHector',['Reverse','Pwn'],'',[],[['GitHub','https://github.com/xHector1337']]],
-['web','Member 2 / 4','interr',['Web'],'',[],[['GitHub','https://github.com/interr2']]],
-['osint','Member 3 / 4','DotChas',['Forensics','OSINT','Stego'],'',[],[['GitHub','https://github.com/DotChas']]],
-['crypto','Member 4 / 4','Reqsuent',['Crypto'],'',[],[['GitHub','https://github.com/mytsvy']]]]},
+tl:{t:'Team',h:'3 members',o:'0% 0%',i:[
+['asm','Member 1 / 3','xHector',['Reverse','Pwn'],'',[],[['GitHub','https://github.com/xHector1337']]],
+['web','Member 2 / 3','interr',['Web'],'',[],[['GitHub','https://github.com/interr2']]],
+['osint','Member 3 / 3','DotChas',['Forensics','OSINT','Stego'],'',[],[['GitHub','https://github.com/DotChas']]]]},
 tr:{t:'CTF',h:'Events and writeups',o:'100% 0%',i:[
-['ctf','CTF 1','Pico CTF 2026','Rank 139 / 8000+','Final placement: 139th out of 8000+.',[],[['Event page',null],['Writeups',null]]],
-['ctf','CTF 2',"Stranger's CTF Techtrix '26",'Rank 13 / 201','Final placement: 13th out of 201.',[],[['Event page','https://ctftime.org/event/3188'],['Writeups',null]]],
-['ctf','Now competing','More coming soon','Pointer Overflow CTF 2026 / Team category','We update this card whenever we enter a new CTF.',[],[['Event page','https://pointeroverflowctf.com/']],1]]},
-bl:{t:'Projects',h:'Tools and competitions',o:'0% 100%',i:[
-['proj','Competition we organized','HASBL CTF 2026','Organizer / ~300 participants','The international CTF competition we organized on behalf of our school. We are the second academic team in Turkey to achieve this. Around 300 people took part, and it was our first time organizing a CTF.',[],[['Event page','https://ctftime.org/event/3301'],['Writeups','https://github.com/xHector1337/HASBLCTF26-writeups']]],
-['proj','In progress','More coming soon','Nothing active right now','We are not working on anything new at the moment. This card will be updated when our next project starts.',[],[],1]]},
-br:{t:'Research',h:'CVEs and reports',o:'100% 100%',i:[
-['res','Research','More coming soon','2 reports awaiting response','We have reported security vulnerabilities to two places and are waiting for their replies. This card will be updated as soon as we hear back.',[],[],1]]}
+['ctf',' ','Pico CTF 2026','Rank 139 / 8000+','Final placement: 139th out of 8000+.',[],[['Event page',null],['Writeups',null]]],
+['ctf',' ',"Stranger's CTF Techtrix '26",'Rank 13 / 201','Final placement: 13th out of 201.',[],[['Event page','https://ctftime.org/event/3188'],['Writeups',null]]]]},
+bl:{t:'Events',h:'Events we organized',o:'0% 100%',i:[
+['proj','Competition we organized','HASBL CTF 2026','Organizer / ~300 participants','The international CTF competition we organized on behalf of our school. We are the second academic team in Turkiye to achieve this. Around 300 people took part, and it was our first time organizing a CTF.',[],[['Event page','https://ctftime.org/event/3301'],['Writeups','https://github.com/xHector1337/HASBLCTF26-writeups']]],
+['proj','Next event','More coming soon','Nothing active right now','We are not organizing anything new at the moment. This card will be updated when our next event is announced.',[],[],1]]},
+br:{t:'Zine',h:'Read our researches',o:'100% 100%',url:'zine/'}
 };
 var T={
 asm:['0x4011## mov rax, qword ptr [rbp-0x##]','0x4011## push rbp','0x4011## xor eax, eax','0x4011## call 0x4010##','0x4011## cmp dword ptr [rbp-4], 0x####','0x4011## jne 0x4011##','0x4011## lea rdi, [rip+0x###]','0x4011## syscall','0x4011## sub rsp, 0x##','0x4011## ret','0x4011## pop rdi','0x4011## test rax, rax'],
 web:['GET /api/users?id=##&role=admin HTTP/1.1','POST /login HTTP/1.1','Host: target.example','User-Agent: Mozilla/5.0','{"role":"admin","id":##}','Set-Cookie: session=########; HttpOnly','GET /admin/config HTTP/1.1','Content-Type: application/json','HTTP/1.1 200 OK','X-Forwarded-For: 10.0.0.##'],
 osint:['00## #### #### #### #### #### #### ####','EXIF GPSLatitude=39.## N','whois target.example','strings dump.raw | grep -i pass','vol -f mem.raw windows.pslist','SHA256 ################','@handle_## last seen 2026-0#-##','MFT entry ## deleted','tcp.stream eq #'],
-crypto:['c = pow(m, e, n)','n = 0x################','d = pow(e, -1, phi)','key = 0x#### ^ 0x####','AES-128-CBC iv=################','p = next_prime(##########)','sage: factor(n)','sig = (r, s) = (0x####, 0x####)'],
 ctf:['flag{############}','scoreboard: rank ## / ###','solved: pwn/## 5## pts','nc ctf.example ####','CTF{####_####}','first blood: ## min'],
-proj:['$ git commit -m "ship it"','fn main() {','pip install -e .','docker compose up -d','def scan(target):','build ok in #.#s','cargo build --release','[+] module loaded'],
-res:['CVE-2026-#####','CVSS:3.1/AV:N/AC:L/PR:N/UI:N','advisory published','PoC verified on v#.#.#','disclosure window: ## days','patch released in v#.#','reported to vendor']
+proj:['$ git commit -m "ship it"','func main() {','pip install -e .','docker compose up -d','def scan(target):','build ok in #.#s','go build','[+] module loaded']
 };
 var ids=['tl','tr','bl','br'],rot=[-3,2.5,2,-2.5],views={},notes={},cur=null,lastNote=null,drawn=false;
 var home=document.getElementById('home'),svg=document.getElementById('ropes'),app=document.getElementById('app');
@@ -166,8 +179,22 @@ function fill(th){var a=T[th],o=[],i,j,l;for(i=0;i<56;i++){l=[];for(j=0;j<3;j++)
 function safe(u){return typeof u==='string'&&/^https:\/\//.test(u)}
 function open(d){cur=views[d];home.style.transformOrigin=S[d].o;home.classList.add('out');cur.classList.add('on');var sc=cur.sc;setTimeout(function(){sc.focus({preventScroll:true})},950)}
 function close(){if(!cur)return;cur.classList.remove('on');home.classList.remove('out');cur=null;if(lastNote)lastNote.focus({preventScroll:true})}
+function addSnap(d,s){
+var v=el('section','view term'),sc=el('div','scroller');
+v.style.setProperty('--o',s.o);sc.tabIndex=-1;sc.appendChild(document.getElementById('zine-snap').content.cloneNode(true));
+v.appendChild(sc);v.sc=sc;app.appendChild(v);views[d]=v
+}
+function addNote(d,q,s){
+var nb=el(s.url?'a':'button','note');
+nb.appendChild(el('span','',s.t));nb.appendChild(el('small','',s.h));nb.style.setProperty('--r',rot[q]+'deg');
+if(s.url){nb.href=s.url}
+else{nb.type='button';nb.addEventListener('click',function(){lastNote=nb;open(d)})}
+home.appendChild(nb);notes[d]=nb
+}
 ids.forEach(function(d,q){
-var s=S[d],v=el('section','view'),bar=el('div','bar'),back=el('button','back','Back to board'),sc=el('div','scroller'),dots=el('div','dots'),slides=[],dl=[];
+var s=S[d];
+if(s.url){addNote(d,q,s);addSnap(d,s);return}
+var v=el('section','view'),bar=el('div','bar'),back=el('button','back','Back to board'),sc=el('div','scroller'),dots=el('div','dots'),slides=[],dl=[];
 v.style.setProperty('--o',s.o);back.type='button';back.addEventListener('click',close);
 bar.appendChild(back);bar.appendChild(el('span','vt',s.t));sc.tabIndex=-1;
 s.i.forEach(function(it,k){
@@ -187,8 +214,7 @@ if(s.i.length<2)dots.style.display='none';
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var i=slides.indexOf(e.target);if(e.isIntersecting){e.target.classList.add('in');dl.forEach(function(x,j){x.classList.toggle('on',j===i)})}else e.target.classList.remove('in')})},{root:sc,rootMargin:'-45% 0px -45% 0px',threshold:0});
 slides.forEach(function(x){io.observe(x)});
 v.appendChild(sc);v.appendChild(bar);v.appendChild(dots);v.sc=sc;app.appendChild(v);views[d]=v;
-var nb=el('button','note'),sp=el('span','',s.t);nb.type='button';nb.appendChild(sp);nb.appendChild(el('small','',s.h));nb.style.setProperty('--r',rot[q]+'deg');
-nb.addEventListener('click',function(){lastNote=nb;open(d)});home.appendChild(nb);notes[d]=nb
+addNote(d,q,s)
 });
 var hub=document.querySelector('.hub'),probe=document.createElement('div');
 probe.setAttribute('aria-hidden','true');
@@ -215,6 +241,7 @@ n.style.setProperty('--x',px+'px');n.style.setProperty('--y',py+'px')
 });
 drawn=true
 }
+if(location.protocol==='file:')document.querySelectorAll('a[href]:not([href^="http"])').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace(/\/(#.*)?$/,'/index.html$1'))});
 layout();
 window.addEventListener('resize',layout);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);

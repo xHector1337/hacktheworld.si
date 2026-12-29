@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>1.8 Closing</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#c8c8c8;color-scheme:dark;font:15px/1.6 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace}
+main{max-width:80ch;margin:0 auto;padding:28px 16px 48px}
+a{color:#e07272;text-decoration:none}
+a:hover,a:focus-visible{background:#e07272;color:#000;outline:none}
+nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+hr{border:0;border-top:1px dashed #555;margin:22px 0}
+footer{color:#6d6d6d;text-align:center;font-size:13px}
+
+h1{font-size:20px;color:#fff;margin:0}
+h2{font-size:16px;color:#e07272;margin:28px 0 8px}
+.by{color:#6d6d6d;margin:4px 0 0}
+pre{background:#0e0e0e;border-left:3px solid #8b2e2e;padding:12px 14px;overflow-x:auto;font:13px/1.5 inherit;font-family:inherit}
+img{max-width:100%;height:auto}
+.pager{display:grid;grid-template-columns:1fr auto 1fr}
+.pager>:last-child{justify-self:end}
+.pager>:first-child{justify-self:start}
+</style>
+</head>
+<body>
+<main>
+<h1>Closing</h1>
+<p class="by">by Muzaffer Umut Şahin</p>
+<hr>
+<article>
+<p>There is a Heaven where exploit lies<br>
+There is a Heaven where people are alive<br>
+There is a Heaven where no fruit is a sin<br>
+There is a Heaven where all beauty live<br>
+</p>
+<p>Come join us, give me your hand<br>
+Forget about anything else<br>
+Let’s enjoy ourselves intellectually<br>
+Join ExploitsFromHeaven today!<br>
+</p>
+<p>When I was 15, I founded ExploitsFromHeaven to just have a team with a cool name. I was competing on CTFs on my own from time to time, and wasn’t doing any good. This single member team continued its life like this till 2025.  I found amazing new members; forensics, web and crypto players. Now, we were rocking! First of all, we won 142th place on picoctf2026. Then, we got high ranks on bunch of CTFs. At the end, we found ourselves hosting HASBLCTF26 which got 25/25 points on CTFtime.
+I realized that I finally had members on my level – use google or ask to an AI about me, if you’re so curious about my works. I won’t show off more. As I write this, I’m 18 and I’m happy to be the founder of the coolest high schooler hacker group :)
+</p>
+<p>ExploitsFromHeaven has 3 members currently and looking for new intellectuals from any age and any culture. ExploitsFromHeaven is the perfect group of cool intellectuals who only care about building and hacking cool stuff! If you have read my introduction writing, you probably know that we’re not just looking for technically profound people.
+There is no need to explain this further, if you feel excited about being part of this team, send me your cool stuff (if you’re a programmer send your github) to <a href="mailto:mailatmayinlutfen@gmail.com">mailatmayinlutfen@gmail.com</a>
+</p>
+<p>Thanks for reading. Hopefully, see you next year with cooler researches!</p>
+</article>
+<hr>
+<nav class="pager"><a id="prev" href="../1.7/">&lt; 1.7</a><a href="../1/">[ index ]</a></nav>
+</main>
+<script>
+if(location.protocol==='file:')document.querySelectorAll('a[href]:not([href^="http"])').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace(/\/(#.*)?$/,'/index.html$1'))});
+document.addEventListener('keydown',function(e){
+if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+var id=e.key==='ArrowLeft'?'prev':e.key==='ArrowRight'?'next':null,a=id&&document.getElementById(id);
+if(a)location.href=a.href;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>1.1 Hijacking Lute's Luau VM for Bad</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#c8c8c8;color-scheme:dark;font:15px/1.6 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace}
+main{max-width:80ch;margin:0 auto;padding:28px 16px 48px}
+a{color:#e07272;text-decoration:none}
+a:hover,a:focus-visible{background:#e07272;color:#000;outline:none}
+nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+hr{border:0;border-top:1px dashed #555;margin:22px 0}
+footer{color:#6d6d6d;text-align:center;font-size:13px}
+
+h1{font-size:20px;color:#fff;margin:0}
+h2{font-size:16px;color:#e07272;margin:28px 0 8px}
+.by{color:#6d6d6d;margin:4px 0 0}
+pre{background:#0e0e0e;border-left:3px solid #8b2e2e;padding:12px 14px;overflow-x:auto;font:13px/1.5 inherit;font-family:inherit}
+img{max-width:100%;height:auto}
+.pager{display:grid;grid-template-columns:1fr auto 1fr}
+.pager>:last-child{justify-self:end}
+.pager>:first-child{justify-self:start}
+
+.code-comment { color:#777; font-style:italic }
+.code-string { color:#9dc6a5 }
+.code-number { color:#d7ba7d }
+.code-keyword { color:#e07272; font-weight:bold }
+.code-type { color:#c8a0c8 }
+.code-function { color:#d6a76f }
+.code-command { color:#e07272; font-weight:bold }
+</style>
+<script src="../../codes.js" defer></script>
+</head>
+<body>
+<main>
+<h1>Hijacking Lute's Luau VM for Bad</h1>
+<hr>
+<article>
+<p>Author: Muzaffer Umut "xHector" ŞAHİN <a href="mailto:mailatmayinlutfen@gmail.com">mailatmayinlutfen@gmail.com</a></p>
+<p>Lute <a href="https://github.com/luau-lang/lute" target="_blank">(https://github.com/luau-lang/lute)</a> is a compiler for Luau language. It works as a VM and runs Luau bytecode. How it works is very funny; it copies itself and appends Luau bytecode at the end of the new file.</p>
+<p>That's it. On the startup it checks if it has the "LUTEBYTE" section at the end of the file, if it has it runs the bytecode, else it acts as a compiler. A lute compiled binary looks like this:</p>
+<pre><code>...
+009cdbe0: 0100 0000 0000 0000 0000 0000 0000 0000  ................
+009cdbf0: 78da 6360 6060 e000 e2c4 e214 bd9c d2c4  x.c```..........
+009cdc00: 521f 0608 e063 6662 2d28 cacc 2b61 aecc  R....cfb-(..+a..
+009cdc10: cf67 60b4 6662 6060 e462 6073 044a f130  .g`.fb``.b`s.J.0
+009cdc20: 3082 5438 b032 3231 8832 3031 8a01 f9cc  0.T8.221.201....
+009cdc30: cc8c 2c20 3166 2620 8751 026c 0423 5819  .., 1f& .Q.l.#X.
+009cdc40: 032b 0300 642a 0896 5800 0000 0000 0000  .+..d*..X.......
+009cdc50: 6400 0000 0000 0000 0100 0000 6173 642e  d...........asd.
+009cdc60: 6c75 6175 0800 0000 4c55 5445 4259 5445  luau....LUTEBYTE</code></pre>
+<p>The cool thing about this, is we can easily change the source code of lute's functions in order to do whatever we want. If somebody tries to reverse our Luau code by using the bytecode, they will find nothing harmful. So, let's craft a PoC!</p>
+<p>I have lute version 1.0.1 and I have chosen /lute/system/src/system.cpp!libsystem::lua_cpus as my target function. For the sake of simplicity, I will only add a single puts("pwned") line at the beginning of the function.</p>
+<pre><code class="language-c">int lua_cpus(lua_State* L)
+{
+    puts("pwned");
+    int count = uv_available_parallelism();
+    uv_cpu_info_t* cpus;
+ 
+    uv_cpu_info(&cpus, &count);
+ 
+    lua_createtable(L, count, 0);
+ 
+    int j = 0;
+    for (int i = 0; i &lt; count; i++)
+...
+</code></pre>
+<p>Let's test it out.</p>
+<pre><code class="language-cmd">umut@mrfox:~/Downloads/lute$ cat test.luau 
+local system = require("@lute/system")
+ 
+system.cpus()
+ 
+umut@mrfox:~/Downloads/lute$ /home/umut/Downloads/lute/build/debug/lute/cli/lute compile test.luau
+Compiling and bundling bytecode...
+Created executable 'test'
+ 
+umut@mrfox:~/Downloads/lute$ ./test
+pwned</code></pre>
+<p>w00t w00t it works! Let's strip it to make analysts' lives harder. Anyways, when I stripped the binary I encountered a problem, the LUTEBYTE section was missing. Strip must have deleted it, I thought.</p>
+<p>So, I wrote a simple program to add the missing Luau bytecodes back from the original file.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;fcntl.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stddef.h&gt;
+
+int main(int argc,char** argv){
+    if (argc &lt; 3) {
+        printf("usage: %s &lt;original_file&gt; &lt;stripped_file&gt;\n",argv[0]);
+        return -1;
+    }
+
+    int original_file = open(argv[1],O_RDONLY);
+    if(original_file &lt; 0) {
+        printf("couldn't open %s file!\n",argv[0]);
+        return -1;
+    }
+
+    int stripped_file = open(argv[2],O_RDWR);
+    if(stripped_file &lt; 0) {
+        printf("couldn't open %s file!\n",argv[0]);
+        goto end;
+    }
+
+    char* buf = NULL;
+    off_t end_of_stripped_file = lseek(stripped_file,0,SEEK_END);
+    off_t end_of_original_file = lseek(original_file,0,SEEK_END);
+    off_t lute_byte_starting_offset = lseek(original_file,end_of_stripped_file,SEEK_SET);
+
+    if (lute_byte_starting_offset &lt;= 0 || end_of_original_file &lt;= 0 || end_of_stripped_file &lt;= 0 ) {
+        printf("one of the lseek calls failed.\n");
+        goto end;
+    }
+
+    off_t diff = (off_t)(end_of_original_file - end_of_stripped_file);
+    if (diff &lt;= 0) {
+        printf("the end offset of the stripped file is greater or equal to the end offset of the original file!\n");
+        goto end;
+    }
+
+    buf = malloc(diff);
+    if(buf == NULL) {
+        printf("malloc failed.\n");
+        goto end;
+    }
+
+    if(read(original_file,buf,diff) &lt;= 0) {
+        printf("read failed!\n");
+        goto end;
+    }
+
+    if(memmem(buf,diff,"LUTEBYTE",strlen("LUTEBYTE")) == NULL) {
+        printf("there is no LUTEBYTE magic header in the original file!\n");
+        goto end;
+    }
+
+    if(write(stripped_file,buf,diff) &lt;= 0) {
+        printf("write failed\n");
+        goto end;
+    }
+
+    printf("done!\n");
+
+end:
+    if (stripped_file) {
+        close(stripped_file);
+    }
+    if (original_file) {
+        close(original_file);
+    }
+    if (buf) {
+        free(buf);
+    }
+    return 0;
+
+}
+</code></pre>
+<p>Let's try again:</p>
+<pre><code class="language-cmd">umut@mrfox:~/Downloads/lute$ strip test -o test_stripped
+umut@mrfox:~/Downloads/lute$ ./test_stripped 
+Usage: lute &lt;command&gt; [options] [arguments...]
+Commands:
+        run (default)   Run a Luau script.
+        check           Type check Luau files.
+        compile         Compile a Luau script into a standalone executable.
+        debug           Debug a Luau script.
+        format          Format specified Luau files. (experimental)
+        lint            Run linting rules on specified Luau files.
+        self            Manage the host lute installation in ~/.lute (install/update/uninstall).
+        setup           Generate type definition files for the language server.
+        transform       Run a specified code transformation on specified Luau files.
+ 
+Run Options (when using 'run' or no command):
+        lute [run] &lt;script.luau&gt; [args...]
+                Executes the script, passing [args...] to it.
+ 
+Check Options:
+        lute check &lt;file1.luau&gt; [file2.luau...]
+                Performs a type check on the specified files.
+ 
+Compile Options:
+        lute compile &lt;entry.luau&gt; [--output &lt;executable&gt;]
+                Compiles entry point and auto-discovered dependencies into a standalone executable.
+...
+
+umut@mrfox:~/Downloads/lute$ ./appender test test_stripped 
+done!
+umut@mrfox:~/Downloads/lute$ ./test_stripped 
+pwned
+</code></pre>
+<p>Finally, let's check it on pwndbg if we have any symbols loaded:</p>
+<pre><code>pwndbg> b* main
+❌️ No symbol "main" in current context.
+pwndbg> r
+Starting program: /home/umut/Downloads/lute/test_stripped 
+Downloading separate debug info for system-supplied DSO at 0x7ffff7fc5000
+Download failed: Invalid argument.  Continuing without separate debug info for system-supplied DSO at 0x7ffff7fc5000.                                                                           
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+pwned
+[Inferior 1 (process 50593) exited normally]</code></pre>
+<p>Note: I haven't tested this on Windows since building lute on Windows is a bit of pain in the ass. Imho if you can manage to build it. It should work fine.</p>
+<p>Thanks for reading and enjoy your new VM :D!</p>
+</article>
+<hr>
+<nav class="pager"><a id="prev" href="../1.0/">&lt; 1.0</a><a href="../1/">[ index ]</a><a id="next" href="../1.2/">1.2 &gt;</a></nav>
+</main>
+<script>
+if(location.protocol==='file:')document.querySelectorAll('a[href]:not([href^="http"])').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace(/\/(#.*)?$/,'/index.html$1'))});
+document.addEventListener('keydown',function(e){
+if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+var id=e.key==='ArrowLeft'?'prev':e.key==='ArrowRight'?'next':null,a=id&&document.getElementById(id);
+if(a)location.href=a.href;
+});
+</script>
+</body>
+</html>
