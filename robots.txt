@@ -14,4 +14,6 @@ User-agent: Kimi-User
 User-agent: QwenBot
 User-agent: Amazonbot
 User-agent: __usage_ai-training
+User-agent: GoogleAgent-URLContext
+User-agent: Claude-User/1.0
 Disallow: /
